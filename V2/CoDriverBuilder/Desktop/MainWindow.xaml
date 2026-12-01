@@ -1,0 +1,31 @@
+<Window x:Class="CoDriverBuilder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="CoDriver Builder V2 — SIMILLY" Icon="similly.ico" Width="1440" Height="920" MinWidth="900" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Background="#0E120F" Closing="Window_Closing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="25" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#17181A" BorderBrush="#383B40" BorderThickness="0,0,0,1">
+            <DockPanel Margin="12,0">
+                <TextBlock DockPanel.Dock="Left" Text="SIMILLY   /   CODRIVER BUILDER V2" Foreground="#FFD400" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock x:Name="WindowStatus" Text="Uruchamiam lokalny silnik nagrywania…" Foreground="#A5A8AD" FontSize="11" VerticalAlignment="Center" HorizontalAlignment="Right" />
+            </DockPanel>
+        </Border>
+        <wv2:WebView2 x:Name="AppView" Grid.Row="1" DefaultBackgroundColor="#0E120F" />
+        <Border Grid.Row="2" Background="#17181A" BorderBrush="#383B40" BorderThickness="0,1,0,0">
+            <TextBlock Text="Aplikacja lokalna · nagrania pozostają na tym komputerze" Foreground="#92959A" FontSize="10" VerticalAlignment="Center" Margin="12,0" />
+        </Border>
+        <Grid x:Name="LoadingOverlay" Grid.Row="1" Background="#101112">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="390">
+                <TextBlock Text="Uruchamiam CoDriver Builder" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock x:Name="LoadingMessage" Text="Przygotowuję mikrofon i próbki V2…" Foreground="#AAB7AC" Margin="0,12,0,18" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+                <ProgressBar IsIndeterminate="True" Height="5" Foreground="#FFD400" Background="#303236" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
