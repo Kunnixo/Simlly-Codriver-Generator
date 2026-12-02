@@ -1,23 +1,23 @@
 # CoDriver Builder V2 · Windows
 
-Samodzielna aplikacja okienkowa dla Windows. Panel nagrywania otwiera się w oknie programu, bez paska adresu ani karty przeglądarki.
+Aplikacja okienkowa dla systemu Windows. Panel nagrywania jest wyświetlany bezpośrednio w oknie programu.
 
 ## Uruchamianie
 
-- Dwukrotnie kliknij `Uruchom aplikację.bat`. Przy pierwszym uruchomieniu plik buduje aplikację WPF z osadzonym WebView2, a następnie otwiera okno `CoDriverBuilder.exe`.
-- Wymagane są .NET 10 Desktop Runtime, Node.js, FFmpeg i WebView2 Runtime. Te składniki muszą być dostępne w systemie; Node.js i FFmpeg są wyszukiwane przez `PATH`.
-- Po otwarciu okna wybierz **Nagraj** przy komendzie. Aplikacja używa mikrofonu dopiero podczas nagrywania.
+1. Uruchom plik `Uruchom aplikację.bat`. Przy pierwszym uruchomieniu skrypt buduje aplikację WPF z osadzonym WebView2, a następnie uruchamia `CoDriverBuilder.exe`.
+2. Wymagane są składniki .NET 10 Desktop Runtime, Node.js, FFmpeg i WebView2 Runtime. Node.js oraz FFmpeg są wyszukiwane w zmiennej środowiskowej `PATH`.
+3. Aby rozpocząć nagrywanie, wybierz przy komendzie przycisk **Rozpocznij nagrywanie**. Mikrofon jest używany wyłącznie w trakcie nagrywania.
 
 ## Nagrywanie i eksport
 
-1. Odsłuchaj oryginalny sampel, nagraj własną wersję i sprawdź podgląd.
-2. Wybierz **Przytnij ciszę**, by zaznaczyć początek i koniec wypowiedzi. Suwakami możesz dopasować zakres ręcznie.
-3. Zapisz OGG. Warianty nazw różniące się tylko początkowym lub końcowym podkreśleniem są jedną grupą: jedna wypowiedź trafi do wszystkich odpowiadających jej nazw plików.
-4. Nagraj 214 wymaganych grup z konfiguracji Maciek Handwerker V2. Dodatkowe pliki można nagrywać opcjonalnie.
-5. Wybierz **Utwórz paczkę pilota ZIP**, a potem rozpakuj w grze foldery `Audio` i `Plugins`.
+1. Odsłuchaj oryginalną próbkę, nagraj własną wersję i sprawdź podgląd.
+2. Wybierz **Usuń ciszę automatycznie**, aby wskazać początek i koniec wypowiedzi. Zakres można skorygować ręcznie za pomocą suwaków.
+3. Zapisz nagranie w formacie OGG. Warianty nazw różniące się wyłącznie początkowym lub końcowym podkreśleniem są traktowane jako jedna grupa. Jedno nagranie zostanie przypisane do wszystkich odpowiadających mu nazw plików.
+4. Nagraj 214 wymaganych grup określonych w konfiguracji Maciek Handwerker V2. Pozostałe pliki można nagrać opcjonalnie.
+5. Wybierz **Utwórz paczkę pilota w formacie ZIP**, a następnie rozpakuj foldery `Audio` i `Plugins` w katalogu gry.
 
-Przycięty dźwięk jest konwertowany do mono OGG/Vorbis 44,1 kHz. Aplikacja zachowuje robocze nagrania w `recordings` i tworzy paczkę w `export/Wlasny_Pilot_V2.zip`. Oryginalny folder V2 nie jest podmieniany.
+Przycięte nagranie jest konwertowane do formatu mono OGG/Vorbis 44,1 kHz. Aplikacja przechowuje nagrania robocze w folderze `recordings` i zapisuje paczkę w `export/Wlasny_Pilot_V2.zip`. Oryginalny folder V2 pozostaje bez zmian.
 
-## Projekt techniczny
+## Informacje techniczne
 
-`Desktop` zawiera natywny host WPF. Okno programu wyświetla lokalny panel audio i uruchamia jego lokalny silnik Node.js, który udostępnia próbki, obsługuje nagrania i buduje paczkę ZIP. Nic nie jest publikowane do sieci.
+Folder `Desktop` zawiera natywny host WPF. Aplikacja wyświetla lokalny panel audio i uruchamia lokalny serwer Node.js, który udostępnia próbki, obsługuje nagrania oraz tworzy archiwum ZIP. Dane nie są publikowane w sieci.
